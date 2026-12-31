@@ -1,0 +1,340 @@
+\section{Fluctuations at stationarity}\label{sec:fluct}
+
+Take probabilities $\pi_h$ on $TM$ satisfying the stationary
+constraint
+\begin{equation}\label{eq:statbal}
+   \int (h\cD\psi+D\psi\,v)\,d\pi_h=0\qquad(\psi\in C^2(M)).
+\end{equation}
+Suppose their base laws $\nu_h$ converge weakly to a probability
+$\nu$ on $Z$. Theorem~\ref{thm:gamma} gives the lower bound
+$\liminf\int L(x,-v)/h\,d\pi_h\ge\int_Z a\,d\nu$. We ask what
+equality forces at the scale of the fluctuations. Fix a $W$ from
+Theorem~\ref{thm:jets} with $D^2W|_Z=R$.
+
+At $z\in Z$ put $F=Q_z R_z+B_z$ and choose an orthogonal
+complement $N$ of $\ker P_z$ for the auxiliary metric.
+For the moment suppress the point $z$ in the notation. Denote the
+projection to $N$ by $\Pi$. The induced map
+$C_N=\Pi F|_N$ has eigenvalues with positive real parts by
+Lemma~\ref{lem:max} and its proof, since it is the quotient map
+by the kernel. Put $A_N=\Pi A\Pi^t$ on $N$. Let $Y_z$ be a
+centered Gaussian in $N$ of covariance $\Sigma_N$ determined by
+\begin{equation}\label{eq:ou}
+       C_N\Sigma_N+\Sigma_N C_N^t=2A_N .
+\end{equation}
+If $N=\{0\}$, take $Y_z=0$. Intrinsically this defines a Gaussian
+on $T_zM/\ker P_z$. All uses below of its lift to $T_z M$ are
+unchanged by adding vectors of the kernel. The conditional laws
+are Borel in $z$, for instance by using continuous frames locally
+on each of the finitely many rank sets.
+
+\begin{thm}[Stationary fluctuations]\label{thm:fluct}
+Suppose \eqref{eq:statbal} holds and
+\begin{equation}\label{eq:equality}
+          \frac1h\int L(x,-v)\,d\pi_h\longrightarrow\int_Z a\,d\nu .
+\end{equation}
+Then the following joint convergence in law holds, with $x,v$
+distributed according to $\pi_h$ on the left and $z$ distributed
+according to $\nu$ on the right:
+\begin{equation}\label{eq:fluct}
+ \begin{split}
+ \left(x,\frac{DV(x)}{\sqrt h},\frac{b(x)}{\sqrt h},
+           \frac{DW(x)}{\sqrt h},\frac v{\sqrt h},\frac{V(x)}h\right)
+ \quad\Longrightarrow\quad
+ \left(z,P_zY_z,B_zY_z,R_zY_z,-F Y_z,\tfrac12 Y_z^t P_zY_z\right).
+ \end{split}
+\end{equation}
+The scaled cost $L(x,-v)/h$ converges jointly to
+$\tfrac12Y_z^t(P_z+R_z Q_z R_z)Y_z$, with convergence of its
+expectation. In particular \eqref{eq:fluct} holds for the recovery
+sequences at zero discount, provided their lifted costs converge.
+\end{thm}
+
+\subsection{Rescaling the first derivatives}
+
+We give the proof in coordinates, testing locally over the base
+of the tangent and cotangent bundles. Put
+\[
+  \ell_h=DV/\sqrt h,\quad \gamma_h=b/\sqrt h,\quad
+  p_h=DW/\sqrt h,\quad c_h=V/h,\quad w_h=v/\sqrt h.
+\]
+The three entries $j_h=(\ell_h,\gamma_h,p_h)$ have bounded second
+moments because their squared norms are at most $C c_h$, and
+$V\le L(x,-v)$. For the Legendre defect write
+\[
+      D(x,v)=L(x,-v)+DW(x)v+H(x,DW(x))\ge0 .
+\]
+By \eqref{eq:statbal} and $\cD W=a$ on $Z$,
+\begin{equation}\label{eq:gapzero}
+  \int(D(x,v)-H(x,DW(x)))\,d\pi_h
+         =\int L(x,-v)\,d\pi_h-h\int\cD W\,d\nu_h=o(h).
+\end{equation}
+Both summands in the integrand are nonnegative. On the compact
+range of $DW$, strict positive definiteness of $L_{vv}$ on
+bounded sets and uniform superlinearity give
+\[
+        D(x,v)\ge c\min\{|v+H_p(x,DW)|^2,|v+H_p(x,DW)|\}.
+\]
+It follows from \eqref{eq:gapzero}, by splitting at one and using
+Cauchy--Schwarz, that
+\begin{equation}\label{eq:feedback}
+ \int\left|w_h+\frac{H_p(x,DW(x))}{\sqrt h}\right|d\pi_h=o(1).
+\end{equation}
+The second term has bounded second moment by \eqref{eq:hyp} and
+\eqref{eq:grad}. Thus $w_h$ is uniformly integrable along any
+sequence tending to zero. Taylor expansion, with the same moment
+bounds, gives
+\[
+     w_h+\gamma_h+H_{pp}(x,0)p_h\longrightarrow0
+                                             \quad\text{in }L^1 .
+\]
+
+All variables just introduced are tight. In any joint limiting
+law write $(z,\ell,\gamma,p,c,w)$ for the corresponding variables,
+so $w=-\gamma-Q_zp$. Expansion of $L(x,-v)$ about $b(x)$ as
+in \eqref{eq:Lexp} gives joint convergence of $L(x,-v)/h$
+along this subsequence to
+\begin{equation}\label{eq:limcost}
+                            c+\tfrac12 p^t Q_z p .
+\end{equation}
+For this assertion first restrict to bounded scaled variables
+where Taylor errors tend to zero uniformly and then use tightness.
+No convergence of second moments has yet been used.
+
+For each fixed vector $u$, apply nonnegativity of $V$ and
+\eqref{eq:hyp} at the coordinate point $x+\sqrt h\,u$.
+Taylor expansion and passage to the limit show almost surely
+that
+\begin{equation}\label{eq:quadratic}
+     c+\ell\cdot u+\tfrac12 u^t P_z u\ge0,\qquad
+     |\gamma+B_z u|^2
+               \le C\big(c+\ell\cdot u+\tfrac12 u^tP_z u\big).
+\end{equation}
+One may take a countable dense set of $u$ first. It follows
+that $\ell$ belongs to the range of $P_z$. Write $y\in N$
+for the unique vector with $P_z y=\ell$. Evaluating at $-y$ gives
+\begin{equation}\label{eq:excess}
+        e=c-\tfrac12 y^tP_z y\ge0,\qquad
+                  |\gamma-B_z y|^2\le C e .
+\end{equation}
+
+
+\subsection{The conditional stationary equation}
+
+At fixed $z$ let $T_z u=(P_z u,B_z u,R_z u)$. Disintegrate
+the limiting law of $(z,j)$, $j=(\ell,\gamma,p)$, over $z$,
+calling the conditional law $\rho_z$. We claim that for almost
+every $z$,
+\begin{equation}\label{eq:cond}
+   \int\left[\tr(T_z A_z T_z^t D^2\varphi(j))
+        -D\varphi(j)T_z(\gamma+Q_z p)\right]d\rho_z(j)=0
+                   \quad(\varphi\in C^\infty_c).
+\end{equation}
+
+Only $C^1$ regularity is available for $J=(DV,b,DW)$ in a chart.
+On compact subcharts mollify its components with an even kernel
+at radius $\sqrt h$ to get $J^h$. Uniform continuity of $DJ$
+and cancellation of the first kernel moment give
+\[
+  \|J^h-J\|_\infty=o(\sqrt h),\qquad
+  \|DJ^h-DJ\|_\infty=o(1),\qquad
+  \sqrt h\,\|D^2J^h\|_\infty=o(1).
+\]
+Use $\psi(x)=\chi(x)\varphi(J^h(x)/\sqrt h)$ in \eqref{eq:statbal}
+with any smooth $\chi$ compactly supported in the subchart.
+The principal second derivative of $\varphi$ contributes
+$\chi\,\tr(DJ^h A (DJ^h)^t D^2\varphi)$. The terms with
+$D^2J^h$ tend uniformly to zero. The surviving drift term is
+$\chi D\varphi\,DJ^h w_h$. The derivatives of $\chi$ give
+vanishing terms by the factor $\sqrt h$ or $h$ and the first
+moment bound for $w_h$. Pass to the limit using uniform
+integrability, $DJ(z)=T_z$ and $w=-\gamma-Q_zp$. This proves
+\eqref{eq:cond} by localization and a countable dense collection
+of test functions.
+
+For each such $z$, write
+\[
+             \gamma_0=\gamma-B_z y,\qquad p_0=p-R_z y.
+\]
+Along increments of the form $T_z u$, the variable $y$ changes
+by $\Pi u$ while $\gamma_0,p_0$ stay fixed, by \eqref{eq:ker}.
+Thus we may disintegrate once more over $(\gamma_0,p_0)$.
+Precisely, test \eqref{eq:cond} with products of a test in
+$y$ and a test in the two offsets, using the linear extension
+$y=(P_N)^{-1}\ell_N$ on the whole coordinate space.
+These products can also be approximated by compactly supported
+tests by radial cutoff, since the drift grows at most linearly
+and the conditional first moments are finite. We find that for
+almost every pair of offsets the conditional law of $y$ is
+stationary for the operator
+\[
+       A_N:D_y^2-\big(C_N y+\Pi(\gamma_0+Q_zp_0)\big)\cdot D_y .
+\]
+This is an Ornstein--Uhlenbeck operator with stable drift matrix
+$C_N$. Its only stationary probability is the Gaussian with
+covariance \eqref{eq:ou} and mean
+\[
+                   m=-C_N^{-1}\Pi(\gamma_0+Q_zp_0).
+\]
+For example, after centering, test against exponentials with
+a radial cutoff. The characteristic function along
+$\xi_t=e^{-t C_N^t}\xi$ satisfies
+$\frac{d}{dt}\widehat\rho(\xi_t)=(\xi_t^t A_N\xi_t)
+\widehat\rho(\xi_t)$ and tends to one as $t\to\infty$.
+Integration gives the Gaussian characteristic function. When
+$N=\{0\}$ the conditional law is the point mass at zero.
+
+\subsection{Equality removes the offsets}
+
+From the Riccati equality,
+\[
+   R_z F+F^t R_z=P_z+R_z Q_z R_z .
+\]
+Restrict to $N$, use $R_z|_{\ker P_z}=0$, and pair with
+\eqref{eq:ou} to obtain
+\begin{equation}\label{eq:traceou}
+    \tfrac12\tr\big((P_z+R_z Q_z R_z)|_N\,\Sigma_N\big)
+           =\tr(A_z R_z)=a(z).
+\end{equation}
+The conditional expectation of \eqref{eq:limcost} given the base
+point and the offsets is therefore
+\[
+ a(z)+\Ebb[e\mid z,\gamma_0,p_0]
+       +\tfrac12 m^t P_z m+
+          \tfrac12(p_0+R_z m)^t Q_z(p_0+R_z m).
+\]
+By nonnegativity and lower semicontinuity the expectation of the
+limiting cost is at most the limit of the original expectations,
+which is exactly $\int a\,d\nu$ by \eqref{eq:equality}.
+Every extra term must vanish. We obtain $e=0$, $m=0$, $p_0=0$,
+and $\gamma_0=0$ by \eqref{eq:excess}. This identifies every joint
+subsequential limit as \eqref{eq:fluct} and proves convergence of
+the cost expectations. It finishes the proof of
+Theorem~\ref{thm:fluct}.
+
+\begin{cor}[Motion on bounded time intervals]\label{cor:process}
+Suppose $\pi_h=(\id,v_h)_\#\nu_h$ in Theorem~\ref{thm:fluct}
+with smooth feedbacks $v_h$. Let $X^h$ be the stationary diffusion
+of generator $h\cD+v_h\cdot D$. In local coordinates, for each
+fixed $T$ the initial point and the process
+\[
+             S^h_t=(X^h_t-X^h_0)/\sqrt h,\qquad 0\le t\le T,
+\]
+converge jointly in law to $z$ and the solution of
+\begin{equation}\label{eq:motion}
+       dS_t=-F(Y_z+S_t)\,dt+\sqrt{2A_z}\,dB_t,\qquad S_0=0,
+\end{equation}
+where $B$ is independent of $(z,Y_z)$. In particular
+$Y_z+\Pi S_t$ is a stationary Ornstein--Uhlenbeck process on $N$
+conditionally on $z$.
+\end{cor}
+\begin{proof}
+Local coordinates are used with a partition in the initial point,
+stopping on exit from a larger chart. By stationarity and the
+first moment bound for $v_h/\sqrt h$, the integrated scaled drift
+on $[0,T]$ is bounded in expected total variation. The scaled
+noise has bounded second moment in supremum by the martingale
+maximal inequality. Thus $\sup_{t\le T}|S_t^h|$ is bounded in
+probability, and the stopping probability tends to zero for
+initial points weighted inside the smaller chart.
+
+By \eqref{eq:feedback} and stationarity, the integrated scaled
+drift may be replaced, up to $o(1)$ in expected uniform norm, by
+the integral of $-H_p(X^h,DW(X^h))/\sqrt h$. The derivative
+of the $C^1$ field $x\mapsto H_p(x,DW(x))$ at $z$ is $F$.
+Its Taylor expansion about $X^h_0$ therefore gives a constant term
+converging in law to $-F Y_z$ by \eqref{eq:fluct}, a linear term
+with coefficient converging jointly to $-F$, and a remainder
+tending to zero in probability uniformly on $[0,T]$. Replace
+the noise matrix by its initial value, with vanishing error by
+continuity and the maximal inequality. The noise driver may be
+chosen independent of the initial state. The integral equation
+with frozen coefficients depends continuously on these initial
+data and the Brownian path, by Gronwall's inequality. This proves
+\eqref{eq:motion} in the uniform path topology. Projection gives
+the stated stationary process by \eqref{eq:ou}.
+\end{proof}
+
+
+\begin{cor}[Gibbs momentum and energy]\label{cor:gibbs}
+Take $H=|p|^2-V$ on the flat torus and $\cD=\Delta$ with
+$0\le\tau<1$ in \eqref{eq:scaling}. For the solutions of
+\eqref{eq:main} put
+\[
+            d\nu_h=\frac{e^{-2u_h/h}\,dx}{\int_M e^{-2u_h/h}\,dx}.
+\]
+Along any subsequence with $\nu_h\to\nu$ weakly, $\nu$ is supported
+on the minimizers of $(1-\tau)a+f$ on $Z$. With $x$ distributed
+according to $\nu_h$ one has the joint limit
+\begin{equation}\label{eq:gibbs}
+        (x,Du_h(x)/\sqrt h,V(x)/h)
+                    \ \Longrightarrow\ (z,\xi_z,|\xi_z|^2),
+   \qquad \xi_z\mid z\sim\mathcal N(0,R_z/2),\quad z\sim\nu.
+\end{equation}
+The two finite measures $h^{-1}|Du_h|^2\,d\nu_h$ and
+$h^{-1}V\,d\nu_h$ converge weakly along the same subsequence to
+the same measure $\tfrac12 a\,d\nu$.
+\end{cor}
+\begin{proof}
+These laws are stationary for $h\Delta-2Du_h\cdot D$, and the
+Legendre inequality is an equality at this feedback. Hence
+\begin{equation}\label{eq:gibbscost}
+   \int\frac{V+|Du_h|^2}{h}\,d\nu_h
+                =\frac{1}{1-\tau_h}\int(e_h/s_h-f)\,d\nu_h.
+\end{equation}
+The right side is bounded, so $\nu(Z)=1$. Moreover
+$\int e_h/s_h\,d\nu_h\to\min_Z((1-\tau)a+f)$. For $\tau=0$
+this follows from Theorem~\ref{thm:pde}. For $\tau>0$ the
+solutions converge uniformly to $U_f$, the Gibbs laws concentrate
+on its minima by comparing exponentials on fixed neighborhoods,
+and $\tau\min U_f=\min_Z((1-\tau)a+f)$.
+The limit in \eqref{eq:gibbscost} is thus at most $\int a\,d\nu$.
+The stationary lower bound in Corollary~\ref{cor:lower} gives
+the reverse inequality. This forces the asserted support and
+\eqref{eq:equality}.
+
+Here $P_z=2R_z^2$, $F=2R_z$ and $\Sigma_N=(2R_z|_N)^{-1}$
+on the positive subspace. Apply \eqref{eq:fluct} at $v=-2Du_h$.
+Then $\xi_z=R_zY_z$ has covariance $R_z/2$, and the potential
+limit is $|\xi_z|^2$. Both nonnegative energy terms are uniformly
+integrable along the subsequence because their sum converges in
+law with convergence of its finite expectation. This yields
+the two measure limits.
+\end{proof}
+
+\begin{cor}[A logarithmic condition]\label{cor:log}
+For the same mechanical Hamiltonian and Laplacian replace the
+right side of \eqref{eq:main} by $h f$ and assume only
+$\lambda|\log h|\to0$. Then the conclusions of
+Corollary~\ref{cor:gibbs} hold with support in the minimizers
+of $a+f$, including for $h=o(\lambda)$.
+\end{cor}
+\begin{proof}
+The elliptic bounds apply to the uniformly bounded smooth family
+of tilts $(h/s_h)f$. The stationary tests at a fixed equilibrium
+and \eqref{eq:uppertest} give
+$\limsup\min_M e_h/h\le\min_Z(a+f)$.
+By the uniform gradient bound, the integral of
+$\exp(-2(u_h-\min u_h)/h)$ is at least $c h^{\dim M}$, using a
+ball of radius $h$ at a minimum. Integrating the resulting tail
+bound $\nu_h\{u_h-\min u_h>t\}\le\min(1,C h^{-\dim M}e^{-2t/h})$
+yields
+\[
+             \int(u_h-\min u_h)\,d\nu_h\le C h(1+|\log h|).
+\]
+Thus $\int e_h/h\,d\nu_h=\min e_h/h+o(1)$. By stationarity
+\[
+       \limsup_h\int\left(\frac{V+|Du_h|^2}{h}+f\right)d\nu_h
+                                             \le\min_Z(a+f).
+\]
+The lower bound of Corollary~\ref{cor:lower} at zero discount
+forces equality along each convergent subsequence of the Gibbs
+laws and gives the support conclusion. Apply
+Theorem~\ref{thm:fluct} as before.
+\end{proof}
+
+The law in \eqref{eq:gibbs} describes the momentum even when the
+position distribution has no single spatial scale near its limiting
+support. A direction in the kernel of $P_z$ contributes zero to
+this momentum law. The motion in \eqref{eq:motion} can still have
+a Brownian component in such a direction.

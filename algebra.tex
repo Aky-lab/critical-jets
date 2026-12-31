@@ -1,0 +1,103 @@
+\section{Two matrix facts}\label{sec:algebra}
+
+Fix $z\in Z$ and temporarily suppress its subscript. A linear
+change of coordinates makes $Q=I$. Split the space orthogonally
+as $\ker P\oplus N$, with $N=(\ker P)^\perp$. By \eqref{eq:ker}
+we can write
+\begin{equation}\label{eq:block}
+    P=\begin{pmatrix}0&0\\0&P_N\end{pmatrix},\qquad
+    B=\begin{pmatrix}0&B_T\\0&B_N\end{pmatrix},\qquad
+    S=\begin{pmatrix}0&0\\0&S_N\end{pmatrix},
+\end{equation}
+where $P_N>0$ on $N$. Either summand may be zero dimensional.
+
+\begin{lem}[Largest Hessian]\label{lem:max}
+There is a unique positive semidefinite solution $R$ of
+$RQR+RB+B^t R=P$. It dominates every symmetric solution of
+\eqref{eq:ineq}, is continuous as $z$ varies in $Z$, and
+$F=QR+B$ satisfies $\sup_{t\ge0}\|\exp(-tF)\|<\infty$ at each
+fixed $z$.
+\end{lem}
+\begin{proof}
+Work first in the normalized coordinates. On $N$, solve the
+matrix ordinary differential equation
+\[
+  \dot U=P_N-U^2-UB_N-B_N^t U,\qquad U(0)=0.
+\]
+On every interval of existence $\tfrac12 x^t U(T)x$ is the
+minimum of
+\[
+           \tfrac12\int_0^T (X^t P_N X+|v|^2)\,dt,
+               \qquad \dot X=-B_N X+v,\quad X(0)=x .
+\]
+Indeed the integrand plus the derivative of
+$X^t U(T-t)X/2$ is $|v+U(T-t)X|^2/2$, and the feedback
+realizing zero in this square exists. The value is nondecreasing
+in the horizon and bounded by $C|x|^2$ by prescribing
+$X(t)=e^{-t}x$. Thus the solution is global and converges
+to a positive semidefinite equilibrium $R_N$. It is definite
+because $P_N>0$.
+
+For any positive semidefinite solution on $N$, the identity
+\[
+     (R_N+B_N)^t R_N+R_N(R_N+B_N)=P_N+R_N^2
+\]
+shows that $\exp(-t(R_N+B_N))$ decays exponentially. If $S_N$
+satisfies the inequality and $E=S_N-R_N$, then
+\[
+  (R_N+B_N)^t E+E(R_N+B_N)\le -E^2 .
+\]
+Conjugating $E$ by the decaying semigroup gives a nondecreasing
+family of symmetric forms tending to zero. Hence $E\le0$.
+This proves maximality and uniqueness. Extension by zero on
+$\ker P$ gives the full solution. In \eqref{eq:block} the
+upper-right block of $\exp(-t(R+B))$ is an integral of a
+decaying matrix and is bounded. Undoing the coordinate change
+gives the assertion for $F$.
+
+To check continuity there is no need to continue a splitting
+through a rank change. The equality tested at a top unit
+eigenvector bounds $\|R\|$ uniformly on compact coordinate sets,
+using a lower bound for $Q$. Every subsequential limit solves
+the limiting equality and is positive semidefinite. Uniqueness
+proves continuity.
+\end{proof}
+
+\subsection{An affine choice of normal momentum}
+
+In the splitting \eqref{eq:block} let $G\ge0$, let $b_0=(b_T^0,b_N^0)$
+be a vector and define $B_*$ by $B_*v=(B_Tv,B_Nv)$. For tangential momentum $\sigma$, normal
+position $v$ and normal momentum $p$, consider
+\begin{equation}\label{eq:model}
+ \mathcal H(v,\sigma,p)=-G-\tfrac12 v^tP_Nv+
+       (b_0+B_* v)\cdot(\sigma,p)+\tfrac12(|\sigma|^2+|p|^2).
+\end{equation}
+Write $\widehat H(\sigma)=\max_v\min_p\mathcal H(v,\sigma,p)$.
+There is a unique saddle pair $(v_*,p_*)$ for fixed $\sigma$.
+Explicitly,
+\begin{equation}\label{eq:saddle}
+    (P_N+B_N^t B_N)v_*=B_T^t\sigma-B_N^t b_N^0,\qquad
+    p_*=-b_N^0-B_N v_*.
+\end{equation}
+In particular it depends linearly on $\sigma,b_0$.
+
+\begin{lem}\label{lem:affine}
+For any $S$ satisfying \eqref{eq:ineq}, put $\rho=p_*-S_Nv_*$.
+Then for every $v$,
+\begin{equation}\label{eq:complete}
+         \mathcal H(v,\sigma,\rho+S_Nv)\le\widehat H(\sigma).
+\end{equation}
+\end{lem}
+\begin{proof}
+At $(v_*,p_*)$ the two partial derivatives vanish. With
+$w=v-v_*$ the difference between the two sides equals
+\[
+           \tfrac12 w^t
+          (S_N^2+S_NB_N+B_N^t S_N-P_N)w\le0 .
+\]
+\end{proof}
+
+The fact that the same $\rho$ works at all normal positions will
+allow us to build a function on a neighborhood after estimating
+only a tangential gradient. In particular no derivatives of
+eigenvectors of $P_z$ with respect to $z$ enter the construction.

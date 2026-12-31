@@ -1,0 +1,103 @@
+\section{Exact interpolation on the zero set}\label{sec:jets}
+
+\begin{proof}[Sufficiency in Theorem~\ref{thm:jets}]
+If $Z=M$ then $\phi$ is constant by \eqref{eq:grad} and $S=0$
+by \eqref{eq:ker}. Otherwise choose a decreasing sequence
+$\theta_j\downarrow0$ with $0<\theta_j<1-\alpha$. Apply
+Proposition~\ref{prop:approx} with field $S$ to the dominated
+function
+\[
+                        \phi_j=\frac{\alpha}{1-\theta_j}\phi .
+\]
+Domination follows since $d\ge0$. Use tolerances less than
+$\min(\theta_j/4,\epsilon/2,1/j)$ and multiply the resulting
+functions by $1-\theta_j$, calling them $W_j$. We have
+\begin{align}
+  |W_j-\alpha\phi|&\le C_j V,\qquad
+                  \|W_j-\alpha\phi\|_\infty<\epsilon/2,\\
+  |DW_j|&\le C\sqrt V,\qquad
+               H(x,DW_j)\le -\theta_j V/2 .\label{eq:strict}
+\end{align}
+The last estimate follows from convexity and $H(x,0)=-V$.
+For some $b_j>0$ the Hessian differs from $S_{z(x)}$ by at
+most $\omega_j\to0$ when $0<V(x)<b_j$. This uses boundedness
+of $S$ and $\theta_j\to0$.
+
+We interpolate from $W_j$ to $W_{j+1}$ in a strip
+$l_j\le V\le u_j$, with $u_j<\min(b_j,b_{j+1},1/j)$ and
+$u_{j+1}<l_j/2$. Choose $u_j$ small enough also that
+$(C_j+C_{j+1})\sqrt{u_j}\le 1/j$. Use
+\[
+       W=(1-\chi_j(V))W_j+\chi_j(V)W_{j+1},
+\]
+where the cutoff is zero above $u_j$ and one below $l_j$,
+and is constant near both ends. As before use a long logarithmic
+interval, now requiring
+\[
+       \sup_{v>0}\big(v|\chi_j'(v)|+v^2|\chi_j''(v)|\big)\le\delta_j .
+\]
+The numbers $\delta_j$ can be arbitrarily small. Select $u_j$,
+then $l_j$ and the cutoff, then the next upper level. Use $W_1$
+above the first strip and $W_{j+1}$ between consecutive strips.
+
+In the strip the gradient error beyond the convex combination
+is bounded by $C(C_j+C_{j+1})\delta_j\sqrt V$, since
+$|DV|\le C\sqrt V$. As $|H_p(x,p)|\le C\sqrt V$ on the resulting
+range when this coefficient is small, \eqref{eq:strict} implies
+$H(x,DW)<0$ there by choosing $\delta_j$ sufficiently small
+relative to $\theta_{j+1}/(1+C_j+C_{j+1})$. The corresponding
+Hessian error is bounded by
+\[
+    2|D(\chi_j(V))|\,|D(W_j-W_{j+1})|
+             +|\nabla^2(\chi_j(V))|\,|W_j-W_{j+1}|
+          \le C(1+C_j+C_{j+1})\delta_j .
+\]
+Make this at most $1/j$ as well. We obtain a $C^2$ function
+off $Z$ with
+\begin{equation}\label{eq:off}
+ \begin{split}
+   |DW|\le C\sqrt V,\qquad W-\alpha\phi=o(\sqrt V),\\
+   |\nabla^2 W(x)-S_{z(x)}|\to0\qquad (V(x)\downarrow0).
+ \end{split}
+\end{equation}
+The value estimate on gaps between strips follows from the
+choice of $u_j$. The uniform approximation in
+\eqref{eq:interpolate} holds everywhere.
+
+Put $W=\alpha\phi$ on $Z$. Since $\sqrt V(x)=O(|x-z|)$ near
+$z\in Z$, \eqref{eq:off} and Lemma~\ref{lem:action} give a $C^1$
+extension with $DW=0$ on $Z$. We verify its second derivative.
+For $z'\to z$ through $Z$, Taylor's formula for $V$ gives
+\[
+     (z'-z)^tP_z(z'-z)=o(|z'-z|^2),\qquad
+                S_z(z'-z)=o(|z'-z|).
+\]
+The second statement follows since every limiting unit secant
+is in $\ker P_z\subset\ker S_z$. For any $x\notin Z$ sufficiently
+close to $z$, let $z'$ be the last point of $Z$ on the straight
+coordinate segment from $z$ to $x$. Integrate the derivative of
+$DW$ from $z'$ to $x$, using continuity at $z'$ and the uniform
+Hessian limit in \eqref{eq:off}. In coordinates the connection
+correction tends to zero by the first derivative estimate.
+Consequently
+\[
+          DW(x)=S_z(x-z')+o(|x-z|)
+                       =S_z(x-z)+o(|x-z|).
+\]
+The same conclusion holds when $x\in Z$ by the secant estimate.
+This proves twice differentiability at $z$ and continuity of the
+Hessian everywhere. The proof is complete.
+\end{proof}
+
+\begin{remark}[Why allow a contraction of the trace?]
+Suppose $z_1,z_2\in Z$ are joined by a minimizing action path
+along which a dominated function saturates the cost difference.
+A strictly negative Hamiltonian on a compact interior subarc
+outside $Z$ forces a strict inequality there by integration of
+the Legendre inequality. For an explicit example take the
+one-dimensional mechanical cost with two isolated zeros and use
+the distance to one of them. Equality along a minimizing arc in
+the length metric $\sqrt V\,|dx|$ forces $|DW|=\sqrt V$ almost
+everywhere on the arc. A general theorem requiring strictness
+cannot retain every uncontracted trace.
+\end{remark}

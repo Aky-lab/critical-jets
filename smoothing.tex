@@ -1,0 +1,167 @@
+\section{An approximation with uniform Hessian control}\label{sec:smoothing}
+
+We next smooth off $Z$ without losing the relative error in
+\eqref{eq:local}. The approximation below need not be twice
+differentiable on $Z$. We will remedy this in the next section.
+
+\begin{prop}\label{prop:approx}
+For a continuous field $S$ satisfying \eqref{eq:ineq}, a dominated
+$\phi$ and every $0<\epsilon<1$, there is $u\in C^1(M)\cap C^2(M\setminus Z)$
+such that for some finite $C_\epsilon$,
+\begin{align}
+  |u-\phi|&\le C_\epsilon V,\qquad
+       \|u-\phi\|_\infty<\epsilon,\qquad H(x,Du)\le\epsilon V,
+                                                    \label{eq:approx}\\
+  |\nabla^2 u(x)-S_{z(x)}|&\le\epsilon
+                            \quad(0<V(x)<v_\epsilon) .\label{eq:nearb}
+\end{align}
+Here $v_\epsilon>0$, $z(x)$ is any nearest point of $Z$, and tensors
+are compared by short parallel transport for the auxiliary metric.
+One has $|Du|\le C\sqrt V$ with a constant independent of
+$\epsilon,\phi$.
+\end{prop}
+
+We use a fixed finite smooth atlas with relatively compact subcharts
+and a smooth partition of unity subordinate to them. All radii
+below are within the larger coordinate domains. Constants without
+a subscript in the following proof may depend on this atlas and
+the Hamiltonian and field $S$, but are independent of the smaller
+local patches to be chosen. For $0<\theta\le1$ the estimate
+\begin{equation}\label{eq:generic}
+         H(x,p)\le\theta V(x)\quad\Longrightarrow\quad
+                                |p|\le C\sqrt{V(x)}
+\end{equation}
+follows as in Lemma~\ref{lem:action}.
+
+\subsection{Patching before smoothing}
+
+We first construct a Lipschitz function $g$ with the following
+properties for an arbitrarily small number $\eta>0$:
+\begin{align}
+ H(x,Dg)&\le\eta V(x)\quad\text{a.e.},\qquad
+               |g-\phi|\le C_\eta V .\label{eq:raw}\\
+ \mathop{\rm ess\,sup}_{|x'-x|\le c_0\sqrt{V(x)}}
+ |Dg(x')-\ell_x-S_{z(x)}(x'-x)|&\le \eta\sqrt{V(x)}
+                           \quad(0<V(x)<v_0).\label{eq:rawaff}
+\end{align}
+Here \eqref{eq:rawaff} is required in each fixed subchart, with an
+appropriate covector $\ell_x$, using components of $S_{z(x)}$
+in that chart. The constant $c_0>0$ is fixed, small enough that
+$\sqrt{V(x')}$ and $\sqrt{V(x)}$ are comparable on the ball,
+and $v_0$ may shrink. We can make $\|g-\phi\|_\infty$ arbitrarily
+small.
+
+For each point of $Z$ take a patch from Proposition~\ref{prop:local}
+with tolerance smaller than a fixed small multiple of $\eta$,
+and use a finite subcover. We spell out the change of coordinates
+in this step. The initial normalization of $Q$ uses uniformly
+bounded linear maps and inverses, by compactness. The transitions
+between the fixed charts on compact subcharts have bounded first
+and second derivatives. Choose $K$ in Proposition~\ref{prop:local}
+large enough for the images of the balls in \eqref{eq:rawaff}.
+Under the change of chart the constant covector term is multiplied
+by the transpose Jacobian at the center of the ball. Its size is
+$O(\sqrt{V(x)})$ by \eqref{eq:generic} and \eqref{eq:affine}.
+Variation of this Jacobian over the ball thus gives error $O(V(x))$.
+The matrix of the affine part transforms by congruence up to the
+same order by Taylor expansion of the coordinate map. Shrink the
+patches so that the transformed central matrix is as close as
+needed to $S_{z(x)}$, by continuity of $S$ on $Z$ and of the
+Jacobians. This is possible in the finitely many fixed charts
+meeting any given central point, using compact subcharts. Thus
+each local function $g_i$ satisfies \eqref{eq:rawaff} on its
+smaller patch with tolerance $\eta/3$ after shrinking $v_0$.
+This procedure only compares the full matrices at nearby points.
+
+Use a smooth partition $\chi_i$ near $Z$ with supports compactly
+inside these smaller patches. The function $g_0=\sum_i\chi_i g_i$
+satisfies $|g_0-\phi|\le C_\eta V$. Its derivative is
+\[
+             Dg_0=\sum_i\chi_i Dg_i+
+                               \sum_i(g_i-\phi)D\chi_i .
+\]
+The second sum is $O_\eta(V)$. On a ball of radius
+$c_0\sqrt{V(x)}$, replacing the first weights by their values
+at $x$ costs $O_\eta(V(x))$ by \eqref{eq:generic}. For small
+$v_0$ the ball is in every smaller patch whose weight is active
+somewhere on the ball, by the support margins and finiteness.
+This proves \eqref{eq:rawaff} near $Z$ with the weighted covector.
+By convexity and $|H_p(x,p)|\le C\sqrt V$ for $|p|\le C'\sqrt V$,
+we obtain $H(x,Dg_0)\le(\eta/2)V$ there.
+
+To return to $\phi$ outside a small neighborhood, use
+$g=\phi+\chi(V)(g_0-\phi)$ where $\chi=1$ below some positive
+level and $\chi=0$ above a larger small level. The transition
+can be taken with $|v\chi'(v)|$ as small as desired by using a
+long interval in $\log v$. Since $|DV|\le C\sqrt V$, the derivative
+error is at most $C_\eta\sup |v\chi'(v)|\sqrt V$. Convexity
+and the preceding momentum derivative bound give
+\eqref{eq:raw}. Choose the upper transition level small enough
+for the prescribed uniform value error and then the lower level
+to ensure the derivative bound. This proves both properties of $g$.
+
+
+\subsection{Smoothing with a variable radius}
+
+\begin{proof}[Proof of Proposition~\ref{prop:approx}]
+For $x\notin Z$ put $r(x)=\delta\sqrt{V(x)}$, with $\delta<c_0$
+small and fixed. In each fixed chart average
+\[
+             g^\delta(x)=\int g(x+r(x)\xi)\zeta(\xi)\,d\xi
+\]
+using a smooth even probability kernel supported in the unit ball
+of the full dimension. We have
+\begin{equation}\label{eq:rad}
+             |Dr|\le C\delta,\qquad
+             |D^2r|\le C\delta/\sqrt{V(x)} .
+\end{equation}
+The value error from $g$ is $O(\delta V)$ by \eqref{eq:generic}.
+The gradient differs from the direct average of $Dg$ by at
+most $C\delta\sqrt V$ because of $Dr$. At all momenta being
+averaged $|D_xH|+|H_p|\le C\sqrt{V(x)}$ on the averaging ball.
+Here $D_x H(x,0)=-DV(x)$ and the momentum derivatives are
+controlled by \eqref{eq:hyp}. Jensen's inequality, with
+$V(x')=V(x)+O(\delta V(x))$ on the ball, gives
+\begin{equation}\label{eq:regbound}
+           H(x,Dg^\delta)\le C(\eta+\delta)V(x).
+\end{equation}
+
+We claim that near $Z$ the ordinary coordinate Hessian satisfies
+\begin{equation}\label{eq:regH}
+       |D^2 g^\delta(x)-S_{z(x)}|
+                             \le C(\eta/\delta+\delta^2).
+\end{equation}
+At this fixed center subtract a quadratic polynomial with
+gradient $\ell_x+S_{z(x)}(x'-x)$ from $g$. By \eqref{eq:rawaff}
+the remaining gradient is bounded on the averaging ball by
+$\eta\sqrt{V(x)}$. For the convolution of the remainder as a
+function of center and independent radius, first partial derivatives
+are bounded by $C\eta\sqrt{V(x)}$, and second ones by
+$C\eta\sqrt{V(x)}/r$. Indeed the first derivatives integrate
+the weak gradient against fixed kernels in $\xi$, and one more
+differentiation of the scaled kernels gives the factor $1/r$.
+Using \eqref{eq:rad} yields the term $C\eta/\delta$. For the
+polynomial, averaging adds a constant multiple of $r(\cdot)^2$
+because the first kernel moment is zero. Its second derivatives
+are bounded by $C\delta^2$ since $r^2=\delta^2 V$. This proves
+\eqref{eq:regH} without differentiating $\ell_x$ or $z(x)$.
+
+Combine the averages with the fixed smooth partition of unity.
+The derivatives of the partition add $O(\delta V)$ to the weighted
+gradient, using the value errors from the same $g$. Thus
+\eqref{eq:regbound} persists with a fixed factor. In the Hessian
+they add $O(\sqrt V)$, by the gradient bounds and subtraction of
+the common value $g(x)$ in the second derivative of the weights.
+Christoffel symbol corrections are $O(\sqrt V)$ as well. The
+difference between coordinate comparison and short parallel
+transport tends uniformly to zero as $V\to0$, since
+$\dist(x,Z)\to0$ and $S$ is bounded. Choose $\delta$ sufficiently
+small and then $\eta$ sufficiently small compared to $\delta$.
+Construction of $g$ with this $\eta$ followed by shrinking the
+final level $v_\epsilon$ gives all required estimates on $M\setminus Z$.
+
+Extend the resulting $u$ by $\phi$ on $Z$. Since $u-\phi=O_\epsilon(V)$,
+Lemma~\ref{lem:action} gives differentiability with derivative
+zero there. The estimate \eqref{eq:generic} gives continuity of
+the derivative. This completes the proof.
+\end{proof}

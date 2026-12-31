@@ -1,0 +1,64 @@
+\section{Domination and the necessary inequality}\label{sec:action}
+
+The Legendre formula gives $L(x,-v)\ge V(x)\ge0$. At each $z\in Z$,
+$L(z,0)=0$. Thus $d$ is nonnegative, finite and satisfies the
+triangle inequality. Short unit-speed paths and compactness give
+$d(x,y)\le C\dist(x,y)$, so $d$ is Lipschitz in the two variables
+and every dominated function is Lipschitz.
+
+\begin{lem}\label{lem:action}
+A Lipschitz function $\phi$ is dominated if and only if
+$H(x,D\phi(x))\le0$ almost everywhere. In this case
+\begin{equation}\label{eq:grad}
+                        |D\phi(x)|\le C\sqrt{V(x)}
+                                  \quad\text{a.e.}
+\end{equation}
+At every $z\in Z$ it is differentiable with $D\phi(z)=0$.
+\end{lem}
+\begin{proof}
+At a differentiability point, using a short curve with initial
+velocity $v$ gives $-D\phi\,v\le L(x,-v)$ for every $v$, which
+is the desired inequality. Conversely, in a compact subchart
+mollify in coordinates. By convexity in momentum and uniform
+continuity on the bounded range of gradients one obtains
+$H(x,D\phi_\epsilon)\le o(1)$ there. Integrating the Legendre
+inequality on each of finitely many subarcs of a given curve
+and passing to the limit gives domination.
+
+Coercivity bounds the gradients by a fixed constant. Uniform
+positive definiteness of $H_{pp}$ on this compact range and
+\eqref{eq:hyp} give $c|D\phi|^2\le V+C\sqrt V|D\phi|$.
+This proves \eqref{eq:grad}. In a coordinate ball the oscillation
+between two points is bounded by the segment length times the
+supremum of $C\sqrt V$ on the segment, by mollification. Since
+$\sqrt V(x)=O(\dist(x,z))$ near $z\in Z$, the differentiability
+claim follows.
+\end{proof}
+
+We will use that $\sqrt V$ is Lipschitz. In coordinates on a
+compact subchart Taylor's inequality for nonnegative $V$ gives
+$|DV|^2\le C V$ near its zeros. To see the analogous estimate
+with a small constant, let $G\ge0$ be $C^2$ near the origin,
+with $G(0)=0$ and $D^2G(0)=0$. If $\|D^2G\|\le\eta^2$ in
+a ball, then $|DG|\le\eta^2|x|$ in that ball. Taylor's inequality
+applied at $x-DG(x)/\eta^2$ in the half-radius ball yields
+$|DG(x)|^2\le2\eta^2G(x)$ there. It follows that
+$\Lip(\sqrt G)$ can be made arbitrarily small. The bound extends
+over the zeros by continuity and restriction to line segments.
+
+\begin{proof}[Necessity in Theorem~\ref{thm:jets}]
+At $z\in Z$ the momentum minimum is zero and unique, so $DW(z)=0$.
+In coordinates centered there let $S=D^2W(z)$. Taylor expansion
+gives
+\[
+  H(x,DW(x))=\tfrac12 x^t(S Q_z S+S B_z+B_z^t S-P_z)x
+                         +o(|x|^2),
+\]
+proving \eqref{eq:ineq}. In addition,
+\begin{equation}\label{eq:ker}
+                    \ker P_z\subset\ker B_z\cap\ker S_z .
+\end{equation}
+Indeed, for $w\in\ker P_z$, \eqref{eq:hyp} along $tw$ gives
+$B_z w=0$. Testing \eqref{eq:ineq} on $w$ then gives $S_z w=0$.
+These inclusions hold for every field in the converse as well.
+\end{proof}

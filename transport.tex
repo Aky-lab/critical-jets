@@ -1,0 +1,116 @@
+\section{The limit of the occupation costs}\label{sec:transport}
+
+The passage to costs uses the full family of right-hand sides in
+\eqref{eq:main}. We give the compactness argument explicitly since
+it avoids a long-time approximation of the individual controlled
+paths in constructing recovery sequences.
+
+\begin{lem}[Determination by linear perturbations]\label{lem:tilts}
+Let $X=\cP(M)$ with its weak topology. Let $F_n:X\to[0,\infty]$
+be convex and suppose for every smooth $f$ that
+\begin{equation}\label{eq:tilt}
+    \inf_X\left(F_n+\int f\,d\nu\right)
+                    \ \longrightarrow\
+    \inf_X\left(F+\int f\,d\nu\right)
+\end{equation}
+for a proper nonnegative lower semicontinuous convex function $F$.
+Then $F_n$ $\Gamma$-converges to $F$.
+\end{lem}
+\begin{proof}
+From any subsequence extract a further subsequence on which the
+infima of $F_n$ over every member $O$ of a countable open base
+converge in $[0,\infty]$. This is possible since $X$ is compact
+metrizable. Define
+\[
+           G(\nu)=\sup_{O\ni\nu}\lim_n\inf_O F_n .
+\]
+This is lower semicontinuous and the subsequence $\Gamma$-converges
+to $G$. Indeed the lower bound follows by eventual membership
+in every $O\ni\nu$. For $G(\nu)<\infty$ use shrinking base
+neighborhoods and near minimizers on successive tails of the
+subsequence to obtain a recovery sequence. At infinite values
+the upper bound is automatic. Applying the lower bound to convex
+combinations of recovery sequences gives convexity of $G$.
+
+For any continuous linear perturbation, compactness of $X$ and
+the two bounds give convergence of the infima to the perturbed
+minimum of $G$. In particular $G$ is proper by \eqref{eq:tilt}
+with $f=0$. The perturbed minima of $F$ and $G$ agree for smooth
+$f$, hence for continuous $f$ by uniform approximation. A lower
+semicontinuous proper convex function on $X$ is determined by
+these minima. To see this, extend it by $+\infty$ to the space
+of finite signed measures with the weak topology induced by
+$C(M)$. Its epigraph is closed and convex. Separation, or the
+Fenchel--Moreau theorem, represents it as the supremum of its
+continuous affine minorants, which are specified by the minima.
+Thus $F=G$. Since every subsequence has such a further subsequence,
+the full $\Gamma$-convergence follows. Equivalently a failure of
+either bound would persist on a subsequence, for the upper bound
+by using infima over a fixed neighborhood.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gamma}]
+Each $\cF_h$ is convex by mixing feasible probabilities for the
+same source. It is nonnegative since $L(x,-v)\ge V(x)\ge0$.
+It is also lower semicontinuous. Uniform superlinear growth of
+$L$ gives tightness and uniform integrability of first moments
+for every sequence at bounded cost for fixed $h$. Thus the linear
+constraints pass to limits, and the integral of $L$ is lower
+semicontinuous. The same compactness gives attainment at finite
+cost. The proposed limit $\cF$ is proper, convex and lower
+semicontinuous by compactness of transport plans and continuity
+of $a$ on $Z$ and of $d$.
+
+For any $f\in C^\infty(M)$, Lemma~\ref{lem:min} and
+Theorem~\ref{thm:pde} give
+\begin{equation}\label{eq:tiltedlimit}
+ \lim_{h\downarrow0}\min_\nu\left\{\cF_h(\nu)+\int f\,d\nu\right\}
+    =\int_M\min_{z\in Z}\{\tau d(x,z)+(1-\tau)a(z)+f(z)\}\,d\mu(x) .
+\end{equation}
+At $\tau=0$ the integrand is the constant $m_f$, including when
+some discounts vanish. For $\tau>0$ the uniform convergence of
+$e_h/s_h$ allows the moving initial laws $\mu_h$.
+
+The right side equals $\min_\nu\{\cF(\nu)+\int f\,d\nu\}$.
+Indeed minimizing over couplings with first marginal $\mu$ and
+second marginal on $Z$ gives the pointwise minimum in
+\eqref{eq:tiltedlimit}. For a direct justification take a finite
+net of $Z$ and send each $x$ to the first minimizing net point
+in a fixed enumeration. These Borel plans have costs tending
+to the integral by uniform continuity. The reverse bound holds
+pointwise for every plan. Now apply Lemma~\ref{lem:tilts} along
+arbitrary sequences of parameters.
+\end{proof}
+
+\begin{cor}[A direct lower bound]\label{cor:lower}
+Let $\nu_h\to\nu$ and let $\pi_h$ obey \eqref{eq:constraint}
+with base law $\nu_h$. If $\int L(x,-v)d\pi_h=O(s_h)$ then
+$\nu(Z)=1$ and
+\[
+ \liminf_h s_h^{-1}\int L(x,-v)\,d\pi_h
+       \ge (1-\tau)\int_Z a\,d\nu+
+             \tau\sup_{\phi\ \mathrm{dominated}}\int\phi\,d(\mu-\nu).
+\]
+\end{cor}
+\begin{proof}
+The support assertion follows from $L\ge V$. For any $W$ from
+Theorem~\ref{thm:jets} with $S=R$, use
+$L(x,-v)\ge-DW(x)v-H(x,DW(x))\ge-DW(x)v$.
+The balance constraint gives the lower bound
+\[
+     (1-\tau_h)\int\cD W\,d\nu_h+
+                     \tau_h\int W\,d(\mu_h-\nu_h).
+\]
+Pass to the limit at fixed $W$, using $\cD W=a$ on $Z$.
+Then approximate the chosen dominated function uniformly by
+such $W$ and take the supremum.
+\end{proof}
+
+The supremum is $\cT_d(\mu,\nu)$ by transport duality. Indeed for
+any feasible pair $\phi(x)+\psi(y)\le d(x,y)$ put
+$\widetilde\phi=\inf_y(d(\cdot,y)-\psi(y))$. The triangle
+inequality makes $\widetilde\phi$ dominated. Since
+$\phi\le\widetilde\phi$ and $d(y,y)=0$ gives
+$\psi\le-\widetilde\phi$, the feasible pair
+$(\widetilde\phi,-\widetilde\phi)$ can only improve the objective. Thus the usual two-function dual reduces to this one
+even for the directed cost.

@@ -1,0 +1,76 @@
+\section{Stationary tests at one equilibrium}\label{sec:upper}
+
+The following construction uses the same $R_z$ as the interpolation
+theorem. The antisymmetric part of the linear drift matters when
+$Q_z$, $A_z$ and $B_z$ do not share eigenspaces.
+
+\begin{prop}\label{prop:test}
+For each $z\in Z$ there are smooth vector fields $v_h$ and
+probabilities $\nu_h$ stationary for $h\cD+v_h\cdot D$ such that
+\begin{equation}\label{eq:station}
+            \nu_h\rightharpoonup\delta_z,\qquad
+             \limsup_{h\downarrow0}\frac1h
+                 \int L(x,-v_h(x))\,d\nu_h\le a(z).
+\end{equation}
+\end{prop}
+\begin{proof}
+Work in a fixed chart centered at $z$ and suppress the subscript
+$z$ on the matrices there. Put $F=QR+B$ as before. For
+$\eta>0$ the matrix $F_\eta=F+\eta I$ has a decaying negative
+semigroup. Let
+\begin{equation}\label{eq:lyap}
+ \Sigma=2\int_0^\infty e^{-tF_\eta} A e^{-tF_\eta^t}\,dt,\qquad
+                  F_\eta\Sigma+\Sigma F_\eta^t=2A .
+\end{equation}
+This matrix is positive definite with norm $O_z(1/\eta)$ by
+Lemma~\ref{lem:max}. The matrix $K=F_\eta\Sigma-A$ is skew-symmetric.
+
+Choose a smooth positive density $dm$ equal to coordinate Lebesgue
+measure near $z$. Take a smooth $J$ with unique minimum zero at
+$z$ and $J(x)=x^t\Sigma^{-1}x/2$ nearby. Define
+$d\nu_{h,\eta}=C_{h,\eta}e^{-J/h}dm$. Extend the constant
+skew-symmetric contravariant tensor $K$ from this neighborhood
+to a smooth skew tensor by a cutoff. To specify a global drift
+$v_{h,\eta}$, define the generator on smooth functions by
+\begin{equation}\label{eq:statgen}
+   (h\cD+v_{h,\eta}\cdot D)\psi
+       =h e^{J/h}\divv_m\!\left(
+                   e^{-J/h}(A-K)D\psi\right).
+\end{equation}
+Here $A$ in the generator is the full principal tensor $A(x)$.
+The principal parts agree because $K$ is skew. The right side
+has integral zero against $\nu_{h,\eta}$, proving stationarity.
+In the local chart the drift satisfies
+\[
+         v_{h,\eta}(x)=-(A+K)\Sigma^{-1}x+O_\eta(|x|^2+h)
+                  =-F_\eta x+O_\eta(|x|^2+h).
+\]
+The sign of $K$ changes when the derivative of the density is
+contracted against the first index. For fixed $\eta$ the fields
+are uniformly bounded on the entire manifold.
+
+The dual at the equilibrium has the expansion
+\begin{equation}\label{eq:Lexp}
+     L(x,w)=\tfrac12 x^t P x+
+               \tfrac12(w-Bx)^t Q^{-1}(w-Bx)+o(|x|^2+|w|^2).
+\end{equation}
+Indeed expand in $w$ about $b(x)=H_p(x,0)$, where the value
+is $V(x)$, the first derivative is zero and the second derivative
+is $H_{pp}(x,0)^{-1}$. With fixed $\eta$ the Gaussian covariance
+is $h\Sigma$ up to exponentially small tails. Rescaling in
+\eqref{eq:Lexp} gives
+\[
+ \lim_{h\to0}\frac1h\int L(x,-v_{h,\eta})\,d\nu_{h,\eta}
+       =\tfrac12\tr\!\left(
+       [P+(QR+\eta I)^t Q^{-1}(QR+\eta I)]\Sigma\right).
+\]
+By the Riccati equality the bracket is
+$R F_\eta+F_\eta^t R+\eta^2 Q^{-1}$. Equation \eqref{eq:lyap}
+reduces the result to
+\[
+          \tr(A R)+\tfrac{\eta^2}{2}\tr(Q^{-1}\Sigma)
+                          =a(z)+O_z(\eta).
+\]
+First taking $h\to0$ for fixed $\eta$ and then $\eta\to0$ gives
+\eqref{eq:station} by a diagonal choice of the fields and laws.
+\end{proof}

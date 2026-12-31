@@ -1,0 +1,243 @@
+\thispagestyle{empty}
+\noindent{\color{accent}\sffamily\bfseries WEAK KAM THEORY \quad / \quad OPTIMAL TRANSPORT}
+\hfill{\footnotesize\color{muted}31 December 2026}
+\par\vspace{14pt}\noindent{\color{ink}\huge\bfseries
+Prescribed Hessians and Hamilton--Jacobi\\[3pt]Selection at Degenerate Equilibria\par}
+\vspace{4pt}
+\noindent{\color{muted}Akram Younso \quad Project director and contact \quad
+\href{mailto:AkramYounso@protonmail.com}{\small AkramYounso@protonmail.com}}
+\par\vspace{9pt}\noindent{\color{accent}\rule{\linewidth}{0.7pt}}
+\par\vspace{4pt}
+\noindent{\small\color{muted}OpenAI Codex agents developed the mathematics and prepared the manuscript.}
+\par\vspace{10pt}
+\noindent\textbf{Abstract.}
+Let $H$ be a $C^2$ Tonelli Hamiltonian on a closed manifold, with
+$H(x,0)=-V(x)\le0$ and $|H_p(x,0)|^2\le C V(x)$. On the arbitrary
+nonempty zero set of $V$ we characterize the continuous Hessian
+fields of $C^2$ critical subsolutions by a pointwise Riccati
+inequality. Any such field can be realized together with any
+strict contraction of a dominated trace, with strict subsolution
+inequality everywhere off the zero set. The ranks of the quadratic parts can change. Even for analytic
+data the maximal Hessian field can rule out $C^3$ interpolation.
+
+For simultaneous vanishing discount and viscosity we obtain the
+uniform limit at every positive limiting ratio of discount to
+viscosity. For zero limiting ratio we identify the first critical
+value correction and the set of equilibria determining every
+normalized limit. For every limiting ratio, including zero and
+infinity, the rescaled occupation costs $\Gamma$-converge to a
+weighted sum of a local curvature cost and an optimal transport
+cost. The proof uses the prescribed second derivatives for one
+inequality and stationary distributions of linear diffusions
+for the other. We also obtain a Gaussian fluctuation law for
+asymptotically optimal stationary controls, on the quotient by
+the flat directions at each equilibrium.
+
+\bigskip
+\noindent{\bfseries\color{ink}A special case with no restriction on the wells}\par
+\smallskip
+Let $V\ge0$ be $C^2$ on the flat torus and $Z=\{V=0\}\ne\varnothing$.
+Write $d_V(x,z)$ for the infimum of $\int\sqrt V\,|d\gamma|$
+over curves from $x$ to $z$. The periodic solution of
+\[
+             h u_h+|Du_h|^2-V-h\Delta u_h=0
+\]
+converges uniformly to
+\begin{equation*}
+ \boxed{\quad u(x)=\min_{z\in Z}\left\{d_V(x,z)+
+                    \tr\sqrt{\tfrac12 D^2V(z)}\right\}.\quad}
+\end{equation*}
+This includes continua of zeros, isolated zeros of infinite order
+and mixtures with nondegenerate wells. If the Hessian vanishes
+on all of $Z$, the answer is the distance to $Z$ in the indicated
+cost. At a zero with both positive and zero eigenvalues, only the
+positive ones contribute to the local term.
+\newpage
+
+\section{Statements}\label{sec:intro}
+
+Let $M$ be a connected closed smooth manifold with an auxiliary
+smooth Riemannian metric. Suppose $H\in C^2(T^*M)$ is superlinear
+in momentum, uniformly over $M$, with $H_{pp}$ positive definite.
+Use the convention
+\begin{equation}\label{eq:hyp}
+ V(x)=-H(x,0)\ge0,\quad Z=V^{-1}(0)\ne\varnothing,\quad
+ b(x)=H_p(x,0),\qquad |b(x)|^2\le C V(x).
+\end{equation}
+The size condition is independent of the auxiliary metric up to
+a constant. It gives $b=0$ on $Z$. There $H(x,p)\ge0$ with equality
+only at zero. Thus zero is the critical level, since the constant
+function is a subsolution. All points $(z,0)$ with $z\in Z$ are
+equilibria. The condition allows $b$ to be of first order in
+directions of positive curvature of $V$.
+
+Let $L$ be the Legendre dual of $H$, and set
+\begin{equation}\label{eq:distance}
+ d(x,y)=\inf_{T,\gamma}
+                 \int_0^T L(\gamma(t),-\dot\gamma(t))\,dt,
+       \qquad \gamma(0)=x,\quad \gamma(T)=y .
+\end{equation}
+Use $T>0$ and absolutely continuous curves. The minus sign fixes
+the direction of control. A function $\phi$ is dominated if
+$\phi(x)-\phi(y)\le d(x,y)$ for all $x,y$. The function $d$ need
+not be symmetric and different points can have zero mutual cost.
+
+\subsection{Second derivatives at the equilibria}
+
+For $z\in Z$ define the matrices, in any local coordinates,
+\begin{equation}\label{eq:mat}
+       Q_z=H_{pp}(z,0),\qquad B_z=Db(z),\qquad P_z=D^2V(z).
+\end{equation}
+As $DV(z)=b(z)=0$, these define tensors at $z$. Inequalities of
+symmetric matrices are understood as inequalities of quadratic forms.
+
+\begin{thm}[Interpolation of second derivatives]\label{thm:jets}
+If $W\in C^2(M)$ satisfies $H(x,DW)\le0$, then $DW=0$ on $Z$
+and the Hessian field $S_z=D^2W(z)$ satisfies
+\begin{equation}\label{eq:ineq}
+         S_z Q_z S_z+ S_z B_z+B_z^t S_z\le P_z
+                              \qquad(z\in Z).
+\end{equation}
+Conversely, let $S$ be any continuous field of symmetric forms
+on $Z$ satisfying \eqref{eq:ineq}. Given any dominated function
+$\phi$, $0\le\alpha<1$ and $\epsilon>0$, there exists $W\in C^2(M)$
+with
+\begin{equation}\label{eq:interpolate}
+ \begin{split}
+     W|_Z=\alpha\phi|_Z,\qquad DW|_Z=0,\qquad D^2W|_Z=S,\\
+     \|W-\alpha\phi\|_\infty<\epsilon,\qquad
+                   H(x,DW(x))<0\quad(x\notin Z).
+ \end{split}
+\end{equation}
+\end{thm}
+
+In particular one can approximate every dominated function uniformly
+by strict off-$Z$ subsolutions with the same prescribed Hessian field.
+The contraction of the trace provides room for strictness along
+curves joining different equilibria. The Hessian itself is prescribed
+without a contraction. Section~\ref{sec:consequences} shows that
+even on the circle, no prescribed modulus of continuity of the
+maximal Hessian is guaranteed for $C^2$ data.
+
+\subsection{Selection by the maximal Hessian}
+
+Let $\cD$ be a smooth uniformly elliptic diffusion generator, written
+in coordinates as
+\[
+       \cD u=A^{ij}(x)\partial_{ij}u+\beta^i(x)\partial_i u,
+                        \qquad A=A^t>0 .
+\]
+There is a unique positive semidefinite solution $R_z$ of equality
+in \eqref{eq:ineq}. It is continuous in $z$ and is the largest
+solution of the inequality. Define
+\begin{equation}\label{eq:curv}
+                  a(z)=\tr(A_z R_z).
+\end{equation}
+We will prove these facts in Section~\ref{sec:algebra}.
+
+Let $h>0$ tend to zero and $\lambda=\lambda_h\ge0$ tend to zero.
+Use the scaling
+\begin{equation}\label{eq:scaling}
+          s_h=h+\lambda,\qquad \tau_h=\lambda/s_h\to\tau\in[0,1].
+\end{equation}
+For $f\in C^\infty(M)$ consider
+\begin{equation}\label{eq:main}
+        e_h(x)+H(x,Du_h)-h\cD u_h=s_h f(x).
+\end{equation}
+For $\lambda>0$ let $e_h(x)=\lambda u_h(x)$. At $\lambda=0$,
+$e_h$ is the constant for which a solution exists and $u_h$
+is defined up to an additive constant. This convention puts
+the cost on the left side.
+
+\begin{thm}[Selection]\label{thm:pde}
+Under \eqref{eq:hyp} and \eqref{eq:scaling} the following hold.
+\begin{enumerate}
+\item If $\tau>0$, the solutions converge uniformly to
+\begin{equation}\label{eq:selected}
+          U_f(x)=\min_{z\in Z}
+             \left\{d(x,z)+\frac{(1-\tau)a(z)+f(z)}{\tau}\right\}.
+\end{equation}
+\item If $\tau=0$, put
+$m_f=\min_Z(a+f)$ and $Z_f=\{z\in Z:a(z)+f(z)=m_f\}$.
+Then $e_h/s_h\to m_f$ uniformly. For $x_0\in M$ fixed,
+$u_h-u_h(x_0)$ is precompact in the uniform topology and
+each limit $u$ satisfies
+\begin{equation}\label{eq:tied}
+             u(x)=\min_{z\in Z_f}\{d(x,z)+u(z)\}.
+\end{equation}
+In particular if $d(z,z')=0$ for all $z,z'\in Z_f$, the
+normalized solutions converge to $d(x,z_*)-d(x_0,z_*)$ for any
+$z_*\in Z_f$.
+\end{enumerate}
+\end{thm}
+
+
+\subsection{The cost of a distribution}
+
+Write $\cP(M)$ for the Borel probability measures with the weak
+topology. Let $\mu_h\to\mu$ in $\cP(M)$. For $\nu\in\cP(M)$ set
+\begin{equation}\label{eq:functional}
+ \cF_h(\nu)=\frac{1}{s_h}\inf_{\pi}
+                        \int_{TM} L(x,-v)\,d\pi(x,v).
+\end{equation}
+The infimum uses probabilities with finite first moment, base
+marginal $\nu$, and
+\begin{equation}\label{eq:constraint}
+  \int_{TM}\big(h\cD\psi(x)+D\psi(x)v\big)\,d\pi
+                 =\lambda\int_M\psi\,d(\nu-\mu_h)
+                         \qquad(\psi\in C^2(M)).
+\end{equation}
+An empty infimum is $+\infty$. These are the balance equations
+for discounted occupation when $\lambda>0$ and for stationarity
+when $\lambda=0$. Let $\cT_d(\mu,\nu)$ be the minimum integral
+of $d(x,y)$ over couplings of $\mu$ and $\nu$.
+
+\begin{thm}[Occupation costs]\label{thm:gamma}
+The functionals \eqref{eq:functional} $\Gamma$-converge on
+$\cP(M)$ to
+\begin{equation}\label{eq:gamma}
+ \boxed{\quad\cF(\nu)=
+ \begin{cases}
+  (1-\tau)\displaystyle\int_Z a(z)\,d\nu(z)+\tau\cT_d(\mu,\nu)
+                                            &\nu(Z)=1,\\
+  +\infty &\text{otherwise}.
+ \end{cases}\quad}
+\end{equation}
+In particular the lower bound holds for every weakly convergent
+sequence of base laws, and every probability on $Z$ has a recovery
+sequence. Both assertions include $\lambda=0$.
+\end{thm}
+
+Theorem~\ref{thm:fluct} below gives a further conclusion at
+stationarity. Equality at leading order in \eqref{eq:gamma}
+determines a conditional Gaussian law at scale $\sqrt h$.
+Corollary~\ref{cor:process} identifies the corresponding motion
+on bounded time intervals. Corollary~\ref{cor:gibbs} gives a
+momentum law and energy equipartition for Gibbs measures.
+Corollary~\ref{cor:log} includes every positive power discount
+for the unperturbed mechanical equation.
+
+\smallhead{Relation to earlier questions}
+The critical mechanical selection formula of Mitake, Ni and Tran
+\cite{MNT} for finitely many nondegenerate wells motivates the
+special case on the first page. Their Remark 4(i) asks about
+degenerate wells. Theorem~\ref{thm:pde} treats arbitrary degeneracy
+at the scale $h\asymp\lambda$, and gives the first correction
+also for $\lambda=o(h)$. It does not assert selection among
+all ties at smaller scales. Nonconvergence for the pure viscosity
+problem occurs even in one dimension \cite{LTY}. At equal discount
+and viscosity the drift bound in \eqref{eq:hyp} matters. In the
+example of \cite{continuum}, the Hamiltonian has a nonzero drift
+where $H(x,0)=0$, so that construction falls outside this theorem. Iturriaga and
+S\'anchez Morgado \cite{ISM} consider finite hyperbolic Aubry sets
+including periodic orbits. For $h=o(\lambda)$ and $f=0$, convergence
+in greater generality is due to Wang and Zhang \cite{WZ}.
+
+Theorem~\ref{thm:jets} concerns a different regularity issue from
+the general existence of $\Cone$ critical subsolutions
+\cite{Bernard11} and smooth existence under finite hyperbolicity
+\cite{BernardSmooth}. Under the explicit hypothesis
+\eqref{eq:hyp}, a smooth subsolution is available at the outset,
+namely zero. Our task is to realize arbitrary compatible second
+derivatives and a prescribed trace at once. The proof uses no
+smooth stratification of $Z$.

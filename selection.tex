@@ -1,0 +1,77 @@
+\section{Proof of the selection formula}\label{sec:selection}
+
+By Lemma~\ref{lem:elliptic}, the oscillation of $u_h$ is uniformly
+bounded. The lower bound $e_h\ge s_h\min f$ follows at a minimum
+of $u_h$ for both conventions in \eqref{eq:main}. Applying
+\eqref{eq:uppertest} with Proposition~\ref{prop:test} at any
+one equilibrium gives an upper bound $C s_h$ for the mean of
+$e_h$. Since its oscillation is at most $C\lambda$ we obtain
+\begin{equation}\label{eq:costbound}
+          \|e_h\|_\infty\le C s_h,\qquad
+          \osc(e_h/s_h)\le C\tau_h .
+\end{equation}
+For every uniform limit $E$ of $e_h/s_h$ we also have
+\begin{equation}\label{eq:atZ}
+                E(z)\le (1-\tau)a(z)+f(z)
+                                      \qquad(z\in Z),
+\end{equation}
+by the same test at $z$. The family $e_h/s_h$ is precompact
+by the gradient bound.
+
+\begin{lem}[Contact at an equilibrium]\label{lem:contact}
+Let $W\in C^2(M)$ be a critical subsolution strict off $Z$ with
+$D^2W|_Z=R$. Suppose along a sequence
+$u_h-u_h(x_0)\to u$ and $e_h/s_h\to E$ uniformly. Then there is a
+point $z\in Z$ maximizing $W-u$ on $M$ with
+\[
+                        E(z)\ge(1-\tau)a(z)+f(z).
+\]
+\end{lem}
+\begin{proof}
+At a maximum $x_h$ of $W-u_h$ the gradients agree and
+$\cD u_h\ge\cD W$. Consequently
+\begin{equation}\label{eq:contact}
+ \frac{e_h(x_h)}{s_h}\ge f(x_h)+(1-\tau_h)\cD W(x_h)
+                        -\frac{H(x_h,DW(x_h))}{s_h}.
+\end{equation}
+The last term is nonnegative. By strictness and
+\eqref{eq:costbound} every limiting contact lies in $Z$.
+At such a point $\cD W=\tr(A R)$ since $DW=0$ there. Take a
+subsequence and pass to the limit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pde}]
+Suppose $\tau>0$. Then $u_h$ is bounded by \eqref{eq:costbound}.
+For any subsequential limit $u$, one has $E=\tau u$, and $u$
+is dominated by Lemma~\ref{lem:elliptic}. Therefore
+\eqref{eq:atZ} gives $u\le U_f$ with $U_f$ as in
+\eqref{eq:selected}. The triangle inequality implies $U_f$ is
+itself dominated.
+
+By Theorem~\ref{thm:jets}, choose $W_j$ strict off $Z$ with
+$D^2W_j|_Z=R$ and $W_j\to U_f$ uniformly, using contractions
+tending to one. For each fixed $j$, Lemma~\ref{lem:contact}
+gives a maximizer $z_j$ of $W_j-u$ with
+\[
+         u(z_j)\ge\frac{(1-\tau)a(z_j)+f(z_j)}{\tau}
+                          \ge U_f(z_j).
+\]
+Hence $\max(W_j-u)\le\|W_j-U_f\|_\infty$. Letting $j\to\infty$
+proves $u=U_f$ and gives convergence of the full family.
+
+Suppose $\tau=0$. Every limit $E$ is constant by
+\eqref{eq:costbound}, with $E\le m_f$ by \eqref{eq:atZ}.
+Use Theorem~\ref{thm:jets} with zero trace and field $R$ in
+Lemma~\ref{lem:contact}. This gives $E\ge m_f$, hence
+$e_h/s_h\to m_f$. Every contact obtained from that lemma for
+any of the allowed $W$ must now belong to $Z_f$.
+
+For a normalized limit $u$ set
+$U(x)=\min_{z\in Z_f}\{d(x,z)+u(z)\}$. Domination gives
+$u\le U$ with equality on $Z_f$, and $U$ is dominated.
+Approximate $U$ by strict subsolutions with Hessian $R$ exactly
+as above. The contact points belong to $Z_f$, proving $u=U$.
+If all points of $Z_f$ have zero mutual cost then $u$ is constant
+on $Z_f$ and the functions $d(\cdot,z)$ for $z\in Z_f$ agree.
+Normalization now gives the claimed unique limit.
+\end{proof}

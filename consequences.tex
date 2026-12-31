@@ -1,0 +1,190 @@
+\section{Consequences and examples}\label{sec:consequences}
+
+\subsection{A population law with interactions}
+
+The occupation limit can be used without choosing individual
+equilibrium points. We give one application to stationary mean
+field games. For related vanishing discount questions in first-order
+games see \cite{GMT}. Here we scale the running interaction by
+$h+\lambda$ and allow the two parameters to vanish simultaneously.
+
+Let $F:M\times\cP(M)\to\R$ be continuous. Define a response to a
+law $m$ by minimizing
+\begin{equation}\label{eq:game}
+                       \cF_h(\nu)+\int_M F(x,m)\,d\nu(x)
+\end{equation}
+over $\nu\in\cP(M)$. A population equilibrium $m_h$ is a response
+to itself. When $m\mapsto F(\cdot,m)$ is continuous into $C^2(M)$
+with smooth values, the equilibrium equations at small $h$ are
+\eqref{eq:main} with $f=F(\cdot,m_h)$ together with
+\begin{equation}\label{eq:population}
+ \int_M\big(h\cD\psi-D\psi\,H_p(x,Du_h)\big)\,dm_h
+                  =\lambda\int_M\psi\,d(m_h-\mu_h).
+\end{equation}
+Indeed, by attainment and Lemma~\ref{lem:min}, the response
+must use equality in the Legendre inequality almost surely, which
+determines the feedback. Conversely the feedback and
+\eqref{eq:population} give equality. The bounds for small $h$
+in Lemma~\ref{lem:elliptic} can be chosen uniformly over this
+compact family of perturbations.
+
+\begin{thm}[Static limit of equilibria]\label{thm:game}
+Equilibria for \eqref{eq:game} exist. Every weak limit $m$ of
+these laws is supported on $Z$ and is the second marginal of a plan
+with first marginal $\mu$ supported on
+\begin{equation}\label{eq:assignment}
+ \left\{(x,z)\in M\times Z:
+ z\in\mathop{\rm argmin}_{y\in Z}
+             \big(\tau d(x,y)+(1-\tau)a(y)+F(y,m)\big)\right\}.
+\end{equation}
+If
+\begin{equation}\label{eq:monotone}
+     \int_Z\big(F(z,m)-F(z,m')\big)\,d(m-m')(z)>0
+                \quad (m\ne m',\ m,m'\in\cP(Z)),
+\end{equation}
+this limiting assignment has a unique population law and the
+entire family converges to it. Under the smoothness assumed for
+\eqref{eq:population}, for $\tau>0$ the value functions then
+converge uniformly to \eqref{eq:selected} with $f=F(\cdot,m)$.
+\end{thm}
+\begin{proof}
+For fixed parameters the cost $\cF_h$ is proper lower semicontinuous
+and convex on the compact space of probabilities. To see existence
+directly, cover that space by finitely many neighborhoods on which
+the change of the interaction, uniformly in $x$, is less than
+$\epsilon$. Choose a response at each center and use a continuous
+partition of unity to form a convex combination of these responses
+depending on $m$. The resulting continuous map has a fixed point by
+Brouwer's theorem on the finite-dimensional convex hull of the
+chosen responses. By convexity the fixed point is within
+$2\epsilon$ of the optimal cost against itself. Compactness,
+lower semicontinuity and uniform continuity give an equilibrium
+as $\epsilon\to0$.
+
+Along $m_h\to m$, $F(\cdot,m_h)\to F(\cdot,m)$ uniformly.
+The lower bound and recovery statement of Theorem~\ref{thm:gamma}
+imply that $m$ minimizes $\cF(\nu)+\int F(\cdot,m)\,d\nu$.
+This is equivalent to \eqref{eq:assignment} by the coupling
+argument after \eqref{eq:tiltedlimit}. When $\tau=0$ any coupling
+of $\mu$ to such a minimizing law works. For two minimizing fixed
+points use each as competitor for the other and add the two
+inequalities. The left side of \eqref{eq:monotone} is then
+nonpositive. This proves uniqueness under that condition, hence
+full convergence. For positive $\tau$ the difference between
+solutions with perturbations $f_1,f_2$ is bounded in uniform norm
+by $\tau_h^{-1}\|f_1-f_2\|_\infty$ by comparison. Apply
+Theorem~\ref{thm:pde} at the limiting perturbation.
+\end{proof}
+
+Monotonicity here is needed only on the space of probabilities
+on the zero set. For instance let $(\varphi_j)$ be smooth functions
+separating probability laws by their integrals, and take positive
+coefficients $c_j$ tending to zero sufficiently fast that
+\[
+           F(x,m)=\sum_{j\ge1}c_j\varphi_j(x)
+                                  \int\varphi_j\,dm
+\]
+converges with all derivatives in $x$ uniformly in $m$. The left
+side of \eqref{eq:monotone} is a sum of squares. One may add a
+continuous interaction vanishing for $x\in Z$ without changing
+the limiting population law.
+
+\subsection{Mechanical and magnetic examples}
+
+For $H(x,p)=|p|^2-V(x)$ on the flat torus, $L(x,-v)=|v|^2/4+V(x)$.
+The arithmetic-geometric mean inequality gives $d\ge d_V$ in
+the notation of the first page. Conversely traverse a rectifiable
+curve at speed $2\sqrt{V+\eta}$ in arclength coordinates. Its
+cost per unit length is at most $\sqrt{V+\eta}$. Let $\eta\to0$
+and take the infimum. Thus $d=d_V$. The Riccati solution is
+$R_z=\sqrt{P_z/2}$, so for $\cD=\Delta$, $f=0$ and $\lambda=h$,
+\eqref{eq:selected} is exactly the formula on the first page.
+All these statements hold intrinsically for the squared dual
+norm and Laplacian of a fixed Riemannian metric, with the
+corresponding trace and arclength.
+
+\begin{cor}[Sharpness of twice differentiable interpolation]\label{cor:cusp}
+Even for a real analytic mechanical Hamiltonian on $\T^2$, the
+maximal Hessian field of Lemma~\ref{lem:max} can be attained by
+a $C^2$ strict off-$Z$ subsolution and by no $C^3$ function.
+\end{cor}
+\begin{proof}
+Take $V(x,y)=\sin^2(\pi x)\sin^2(\pi y)$ and $H=|p|^2-V$.
+The two zero circles meet at the origin. On the first one,
+\[
+               R_{(0,y)}=\begin{pmatrix}
+                    \pi|\sin(\pi y)|&0\\0&0
+                  \end{pmatrix},
+\]
+and on the second one interchange the coordinates. The rank
+drops at the crossing. Theorem~\ref{thm:jets} with zero trace
+gives the claimed realization. For a $C^3$ function,
+$\partial_{xx}W(0,y)$ must be $C^1$ in $y$, which is impossible
+for this field. In the equal discount problem the selected value
+is $d_V(x,Z)$, since the two circles have zero internal travel
+cost and the curvature term vanishes at their intersection.
+\end{proof}
+
+\begin{cor}[No uniform regularity scale for the maximal Hessian]
+For each positive modulus $\omega(r)\to0$ as $r\downarrow0$, there
+is a nonnegative $C^2$ potential on the circle for which no
+realization of the maximal Hessian has second derivative with
+modulus $O(\omega)$, even locally at a particular zero.
+One potential rules out all positive H\"older exponents at once.
+\end{cor}
+\begin{proof}
+In a coordinate interval about zero set $x_j=2^{-j}$,
+$r_j=x_j/8$, $a_j=1/j+\sqrt{\omega(x_j)}$ for $j\ge3$.
+Choose a smooth nonnegative cutoff $\chi$ supported in $(-1,1)$,
+equal to one near zero. Extend by zero the function
+\[
+ V(x)=\sum_{j\ge3} a_j^2 (x-x_j)^2
+                  \chi\big((x-x_j)/r_j\big).
+\]
+The support intervals are disjoint. On the $j$th interval the
+derivatives of orders $k=0,1,2$ are bounded by
+$C a_j^2 r_j^{2-k}$. Since $|x|\asymp r_j$ there, the first two
+difference quotients at the origin vanish successively and the
+second derivative is continuous there. Thus $V''(0)=0$ while
+$V''(x_j)=2a_j^2$. For $H=p^2-V$ the maximal Hessian takes values
+$0$ and $a_j$ at these respective zeros. Theorem~\ref{thm:jets}
+realizes it with zero trace. Every realization has the same
+increments, and $a_j/\omega(x_j)\to\infty$ while
+$a_j/x_j^\beta\to\infty$ for every $\beta>0$.
+\end{proof}
+
+For a magnetic shift consider
+\[
+                 H(x,p)=\tfrac12|p-\omega(x)|^2-U(x)
+\]
+on a closed Riemannian manifold. Suppose $U\ge0$ has zeros,
+the data are $C^2$, and $|\omega|^2\le2(1-\delta)U$ with
+$\delta>0$. Then $V=U-|\omega|^2/2\ge\delta U$ and
+$b=-\omega^\sharp$. The hypotheses hold without requiring the
+one-form to be closed. The terms involving $B$ in
+\eqref{eq:ineq} retain the first derivatives of this shift.
+
+More generally, if $H(x,D\psi+p)$ satisfies \eqref{eq:hyp}
+for a smooth function $\psi$, apply the results to $u_h-\psi$.
+The perturbation becomes
+$f-\tau_h\psi+(1-\tau_h)\cD\psi$.
+In Theorem~\ref{thm:pde} use its limit in \eqref{eq:selected}
+and in the definition of $Z_f$. All the estimates and contact
+arguments apply to this smoothly converging family. At zero
+discount the constant is unchanged.
+
+\subsection{A first variation and a transport problem}
+
+With $\lambda=0$ let $k_h$ denote the constant in
+$H(x,Du_h)-h\cD u_h=k_h$ and $k_0=0$. Then
+\[
+                 \lim_{h\downarrow0}\frac{k_h-k_0}{h}
+                                   =-\min_Z a .
+\]
+This sign follows from the convention $k_h=-e_h$ at $f=0$.
+If $a$ vanishes everywhere on $Z$, then at positive $\tau$ and
+zero tilt the selected limit is the directed distance to $Z$.
+In this case \eqref{eq:gamma} reduces to $\tau\cT_d(\mu,\nu)$
+for target laws on $Z$. In particular the first-order cost can
+still distinguish such laws through the source and the action
+geometry even when all local curvatures vanish.

@@ -1,0 +1,216 @@
+\section{Local construction near one equilibrium}\label{sec:local}
+
+We now prove the converse in Theorem~\ref{thm:jets}. In this
+section fix $z\in Z$, use the normalized linear coordinates of
+Section~\ref{sec:algebra} centered there and write $q=(t,y)$,
+where $t$ is tangential and $y\in N$. These names refer only
+to the splitting at $z$. No manifold structure on $Z$ is assumed.
+
+\begin{prop}[Local approximation]\label{prop:local}
+Let $\phi$ be dominated and $S_z$ satisfy \eqref{eq:ineq}.
+Given $\epsilon>0$ and a fixed $K\ge1$, there is a Lipschitz
+function $g$ on a neighborhood of $z$ with
+\begin{equation}\label{eq:local}
+      |g-\phi|\le C_z V,\qquad
+                  H(q,Dg)\le\epsilon V(q)\quad\text{a.e.}
+\end{equation}
+On a smaller neighborhood, for every $q$ with $V(q)>0$ there
+is a covector $\ell_q$ such that
+\begin{equation}\label{eq:affine}
+  \mathop{\rm ess\,sup}_{|q'-q|\le K\sqrt{V(q)}}
+  |Dg(q')-\ell_q-S_z(q'-q)|\le\epsilon\sqrt{V(q)} .
+\end{equation}
+The ball in \eqref{eq:affine} is contained in the original
+neighborhood. Constants in the value bound can depend on the
+chosen point and tolerance.
+\end{prop}
+
+\subsection{Coordinates and a trace}
+
+The implicit function theorem applied to $D_y V=0$ gives a $C^1$
+graph $y=m(t)$ with $m(0)=Dm(0)=0$. Write
+\[
+  v=y-m(t),\qquad G(t)=V(t,m(t)),\qquad b_0(t)=b(t,m(t)).
+\]
+If $N=\{0\}$, use $G=V$ and omit normal variables. We have
+$G\in C^2$, since $DG(t)=D_t V(t,m(t))$, and $D^2G(0)=0$.
+Moreover $Db_0(0)=0$ by \eqref{eq:ker}. Use $\mathcal H_t$
+from \eqref{eq:model} with $G=G(t), b_0=b_0(t)$ and with
+$P_N,B_*$ fixed at the center $z$.
+
+In the estimates that follow a constant $C_z$ may change from
+line to line and may depend on the fixed matrices at $z$, including
+the inverse of $P_N$ when present. It can be taken independent
+of a large parameter $M_1$ and a small parameter $\eta$ below,
+unless dependence is indicated. First choose $M_1$ large, then
+shrink the neighborhoods to make $\eta$ as small as needed.
+We can arrange
+\begin{equation}\label{eq:flat}
+ \|Dm\|+\|Db_0\|+\Lip(\sqrt G)\le C\eta,\qquad
+                      \|D^2 G\|\le\eta^2
+\end{equation}
+in supremum norms, by Section~\ref{sec:action}. Also, throughout
+sufficiently small neighborhoods,
+\begin{align}
+  c_z(G+|v|^2)&\le V(t,y)\le C_z(G+|v|^2),\label{eq:compare}\\
+  |H(t,y;\sigma,p)-\mathcal H_t(v,\sigma,p)|
+       &\le C\eta(|v|^2+|\sigma|^2+|p|^2).
+                                      \label{eq:taylor}
+\end{align}
+For the second bound restrict also to sufficiently small momenta.
+Indeed the Taylor expansion of $V$ about $m(t)$ in the $y$
+variables has quadratic part within $\eta$ of $P_N$, the expansion
+of $b$ there differs from $b_0+B_* v$ by at most $\eta|v|$,
+and $H_{pp}$ is close to the identity. The first bound follows
+from positive definiteness on $N$.
+
+Set $\psi_v(t)=\phi(t,m(t)+v)$ and $\psi=\psi_0$. The segment
+bound following \eqref{eq:grad} implies
+\begin{equation}\label{eq:tracebounds}
+  |D\psi|\le C_z\sqrt G\quad\text{a.e.},\qquad
+  |\psi_v-\psi|\le C_z |v|(\sqrt G+|v|).
+\end{equation}
+For the first inequality, integrate the gradient estimate along
+the graph using mollification of $\phi$ in the full coordinate
+space, or divide the segment bound by the difference in $t$
+and take limits. For the second, use the normal segment.
+
+\subsection{Smoothing only in soft directions}
+
+Choose a nonnegative smooth even probability kernel $\zeta$ in the
+tangential unit ball. At points with $G(t)>0$ put
+\[
+  r(t)=M_1\sqrt{G(t)},\qquad
+  \Psi(t)=\int\psi(t+r(t)\xi)\zeta(\xi)\,d\xi,\qquad
+  \sigma(t)=D\Psi(t).
+\]
+On $\{G=0\}$ set $\Psi=\psi$. Take $M_1\eta$ small so that
+$\sqrt G$ is comparable with $\sqrt{G(t)}$ on the averaging ball.
+Work on a smaller patch so all balls are in the larger coordinate
+domain. In the case of no tangential variables, $\Psi$ is simply
+the value at the center, $G=0$, and $\sigma$ is absent.
+
+\begin{lem}\label{lem:smoothtrace}
+On a sufficiently small convex patch $\Psi$ is $\Cone$ and
+\begin{align}
+  |\Psi-\psi|&\le C_z M_1 G,\qquad
+        |\sigma|\le C_z\sqrt G,\label{eq:sigmasize}\\
+  \Lip(\sigma)&\le C_z(M_1^{-1}+M_1\eta^2).
+                                                 \label{eq:sigmalip}
+\end{align}
+\end{lem}
+\begin{proof}
+The first estimate follows from \eqref{eq:tracebounds}. Write
+$J(t,r)=\int\psi(t+r\xi)\zeta(\xi)d\xi$ with radius independent
+of the center for the moment. At $r=r(t)>0$ its first partial
+derivatives in $t,r$ are $O_z(\sqrt{G(t)})$. Second partial
+derivatives are $O_z(\sqrt{G(t)}/r)$, by differentiating the
+rescaled kernels once against the first weak derivatives of
+$\psi$. The radius has $|Dr|\le C M_1\eta$ and
+$|D^2r|\le C M_1\eta^2/\sqrt{G(t)}$ by \eqref{eq:flat} and
+$|DG|\le C\eta\sqrt G$. Thus the chain rule gives the asserted
+bounds off the zero set. At a zero the first inequality of
+\eqref{eq:sigmasize} and \eqref{eq:tracebounds} give derivative
+zero, with continuity of the gradient by its size bound. The
+Hessian bound off the zero set now gives \eqref{eq:sigmalip}
+along any segment, using that the gradient vanishes on the
+closed zero set.
+\end{proof}
+
+
+\subsection{The tangential inequality}
+
+The correction in Lemma~\ref{lem:affine} requires information at
+all nearby normal positions. The next estimate supplies it even
+though the averaged trace was taken on one graph.
+\begin{lem}\label{lem:reduced}
+With the preceding choices,
+\begin{equation}\label{eq:reduced}
+  \max_v\min_p\mathcal H_t(v,\sigma(t),p)
+                 \le C_z(M_1^{-1}+M_1\eta)\,G(t).
+\end{equation}
+\end{lem}
+\begin{proof}
+When $G(t)=0$, one has $b_0=\sigma=0$, so the assertion follows
+from \eqref{eq:saddle}. Otherwise put $a=\sqrt{G(t)}$ and
+$r=M_1a$. The maximizer in \eqref{eq:reduced} has norm at most
+$C_z a$ by \eqref{eq:saddle}, \eqref{eq:sigmasize} and
+\eqref{eq:hyp}. Fix $D$ larger than this constant, depending
+only on the central data and the uniform bounds above.
+
+Use positions $(t',m(t')+v)$ with $|t'-t|\le r$ and $|v|\le Da$.
+Here $V\le C_z a^2$, so both components of the gradient of
+$\phi$ are $O_z(a)$ almost everywhere. Write $p$ for its normal
+component. Its tangential component is
+$D\psi_v(t')-Dm(t')^t p$ almost everywhere in $(t',v)$ by the
+change of coordinates. In the inequality $H\le0$, replace the
+tangential component by $D\psi_v(t')$, and apply \eqref{eq:taylor}
+at $t'$. In $\mathcal H_{t'}$ replace $b_0(t'),G(t')$ by
+$b_0(t),G(t)$. The changes in these coefficients are bounded
+respectively by $C\eta M_1 a$ and $C\eta M_1 a^2$ by
+\eqref{eq:flat}. Thus
+\[
+  \mathcal H_t(v,D\psi_v(t'),p)\le C_z M_1\eta\, a^2
+                                    \quad\text{a.e. in }(t',v).
+\]
+Average with the kernel of fixed radius $r$ in $t'$. By Fubini
+and convexity in both momenta,
+\[
+    \min_p\mathcal H_t(v,\bar\sigma_v,p)\le C_z M_1\eta\,a^2,\qquad
+    \bar\sigma_v=\int D\psi_v(t+r\xi)\zeta(\xi)d\xi .
+\]
+This holds for almost every $v$ in the ball, hence for every $v$
+there since the averaged derivative is continuous in $v$ by
+integration by parts against the smooth kernel.
+
+By \eqref{eq:tracebounds}, $|\psi_v-\psi|\le C_z a^2$ on the
+averaging ball. Integration by parts with $r$ fixed yields
+$|\bar\sigma_v-\bar\sigma_0|\le C_z a^2/r$. The radius derivative
+in $\sigma(t)=D\Psi(t)$ contributes at most $C_z M_1\eta a$,
+so
+\[
+              |\bar\sigma_v-\sigma(t)|
+                       \le C_z(M_1^{-1}+M_1\eta)a .
+\]
+The minimizing $p$ for fixed $v$ is $-b_N^0(t)-B_Nv$, independent
+of the tangential momentum. Changing the latter from
+$\bar\sigma_v$ to $\sigma(t)$ thus costs at most
+$C_z(M_1^{-1}+M_1\eta)a^2$. The chosen ball contains the
+maximizer, proving \eqref{eq:reduced}.
+\end{proof}
+
+\subsection{Insertion of the given normal Hessian}
+
+\begin{proof}[Proof of Proposition~\ref{prop:local}]
+Use \eqref{eq:saddle} with the functions $\sigma(t)$ and $b_0(t)$,
+and put
+\[
+   \rho(t)=p_*(t)-S_N v_*(t),\qquad
+   g(t,y)=\Psi(t)+\rho(t)\cdot v+\tfrac12 v^t S_N v,\quad v=y-m(t).
+\]
+Write $\omega=M_1^{-1}+M_1\eta$. The estimates give
+\[
+       |\rho(t)|\le C_z\sqrt{G(t)},\qquad
+       \Lip(\rho)+\Lip(\sigma)\le C_z\omega .
+\]
+By \eqref{eq:tracebounds} and \eqref{eq:sigmasize} the value error
+is bounded by $C_z(1+M_1)V$. Almost everywhere the gradient is
+\begin{equation}\label{eq:localgrad}
+  Dg=\left(\sigma+D\rho^t v-Dm^t(\rho+S_Nv),\ \rho+S_Nv\right).
+\end{equation}
+The two extra terms in the first component have size at most
+$C_z\omega\sqrt V$. All components are bounded by $C_z\sqrt V$.
+Thus \eqref{eq:complete}, \eqref{eq:reduced} and \eqref{eq:taylor}
+give $H(q,Dg)\le C_z\omega V(q)$.
+
+For $q=(t,y)$ take $\ell_q=(\sigma(t),\rho(t)+S_N(y-m(t)))$.
+On the ball in \eqref{eq:affine}, $\sqrt{V(q')}\le C_K\sqrt{V(q)}$
+by Lipschitz continuity. In \eqref{eq:localgrad} the changes of
+$\sigma,\rho,m$ are at most $C_z K\omega\sqrt{V(q)}$. The linear
+change $S_N(y'-y)$ is exactly the normal component of
+$S_z(q'-q)$. This proves \eqref{eq:affine} with error constant
+$C_{z,K}\omega$. Choosing $M_1$ sufficiently large and then $\eta$
+sufficiently small gives the stated tolerances. The final shrinking
+of the patch ensures that all required balls lie inside the
+construction.
+\end{proof}
