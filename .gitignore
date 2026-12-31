@@ -1,0 +1,8 @@
+*.log
+*.aux
+*.out
+*.zip
+main.pdf
+__pycache__/
+checks/gap_sections.c
+checks/gap_sections.txt

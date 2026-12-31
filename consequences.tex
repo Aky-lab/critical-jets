@@ -173,6 +173,13 @@ and in the definition of $Z_f$. All the estimates and contact
 arguments apply to this smoothly converging family. At zero
 discount the constant is unchanged.
 
+\subsection{Recovering the maximal Hessian from critical values}
+Suppose $Z$ is known. For a diffusion with principal tensor $A$ denote the limit of $e_h/h$ at $\lambda=0$ with smooth tilt $f$ by $m_A(f)$. For every $z\in Z$,
+\[
+ \tr(A_zR_z)=\sup_{f\in C^\infty(M)}(m_A(f)-f(z)).
+\]
+Indeed the minimum formula in Theorem~\ref{thm:pde} gives the upper bound. Choose a smooth nonnegative function $g$ vanishing only at $z$, using squared coordinate distance near $z$ and a positive constant outside the chart, with a smooth cutoff between them. For $f=jg$, every minimizer $z_j$ tends to $z$ by compactness, since $jg(z_j)\le a(z)-a(z_j)$. Thus $a(z_j)\le m_A(jg)\le a(z)$ gives the reverse inequality by continuity. In particular these scalar measurements determine the entire maximal Hessian, even where its rank changes. For a tangent vector $v$ at $z$ extend it to a smooth vector field $X$ using a cutoff. Subtract the reconstructed values for $A+X\otimes X$ and $A$ to recover $R_z(v,v)$, then polarize. This uses separate fixed tilts before taking the supremum and requires no uniform small-noise estimate in $j$.
+
 \subsection{A first variation and a transport problem}
 
 With $\lambda=0$ let $k_h$ denote the constant in

@@ -1,0 +1,1 @@
+Prescribed Hessians and Hamilton–Jacobi Selection at Degenerate Equilibria

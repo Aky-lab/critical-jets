@@ -24,3 +24,11 @@ The script checks Riccati, saddle, Lyapunov and trace identities in 440 configur
 ## Research support
 
 We welcome support from AI research laboratories for model access and computing time to extend this work and its formal verification.
+
+## Lean checks
+
+Run lean -DwarningAsError=true Proof.lean with Lean 4.36.0. Only selected steps are formalized. Rational scalar parts of the Riccati and Lyapunov arguments.
+
+## License
+
+The manuscript and TeX source are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
